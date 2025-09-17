@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto - GSS Segurança</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        :root {
+            --color-primary: #0d2c6c; /* Azul GSS */
+            --color-secondary: #f39c12; /* Amarelo/Ouro GSS */
+            --color-success: #28a745; 
+            --color-background: #f0f2f5;
+            --color-card: #ffffff;
+            --color-text: #333333;
+            --color-text-light: #ffffff;
+            --border-radius: 8px;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            margin: 0;
+            padding: 2em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background-color: var(--color-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            padding: 2em 2.5em;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+
+        .header-date {
+            margin: 8px 0 0;
+            font-size: 1.1em;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        
+        /* A classe .gss-logo foi removida daqui, bem como a imagem no HTML */
+
+        .tab-nav {
+            display: flex;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .tab-button {
+            padding: 1em 1.5em;
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            font-size: 1em;
+            font-weight: 500;
+            color: var(--color-primary);
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-button::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--color-secondary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tab-button:hover { color: #0056b3; }
+        .tab-button.active { color: var(--color-primary); font-weight: 700; }
+        .tab-button.active::after { transform: scaleX(1); }
+
+        .tab-content { display: none; padding: 2.5em; animation: fadeIn 0.5s; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; }
+        .process-box { padding: 1.5em; border: 1px solid #e0e0e0; border-radius: var(--border-radius); }
+        .process-box h3 { margin-top: 0; }
+        .process-box ul { padding-left: 20px; line-height: 1.6; }
+
+        .timeline { position: relative; padding: 20px 0; }
+        .timeline-phase { margin-bottom: 40px; }
+        .timeline-phase h3 { background-color: var(--color-primary); color: var(--color-text-light); padding: 10px 20px; border-radius: 50px; display: inline-block; font-size: 1.2em; }
+        
+        .action-item { background-color: #f8f9fa; border-left: 4px solid var(--color-secondary); padding: 15px 20px; margin-bottom: 15px; border-radius: 0 var(--border-radius) var(--border-radius) 0; }
+        .action-item p { margin: 0 0 5px 0; font-weight: 500; }
+        .action-item span { font-size: 0.9em; font-style: italic; color: #6c757d; }
+
+        .support-link, .support-link-list a { font-size: 0.9em; text-decoration: none; color: #007bff; font-weight: 400; }
+        .support-link:hover, .support-link-list a:hover { text-decoration: underline; }
+        
+        .support-link-list { padding-left: 20px; margin-top: 8px; font-size: 0.9em; }
+        .support-link-list li { margin-bottom: 5px; }
+        .support-link-list b { color: var(--color-text); }
+        
+        .download-button {
+            background-color: var(--color-success);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .download-button:hover { background-color: #218838; }
+
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5em; }
+        .result-card { background-color: var(--color-primary); color: var(--color-text-light); padding: 1.5em; border-radius: var(--border-radius); text-align: center; }
+        .result-card .metric { font-size: 1.2em; font-weight: 500; }
+        .result-card .impact-number { font-size: 3em; font-weight: 700; margin: 10px 0; color: var(--color-secondary); }
+        .result-card p { margin: 0; opacity: 0.9; }
+
+        @media (max-width: 768px) {
+            body { padding: 1em; }
+            header h1 { font-size: 1.8em; }
+            .header-date { font-size: 1em; }
+            .tab-nav { flex-direction: column; }
+            .tab-button { width: 100%; text-align: left; }
+            .grid-2-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Projeto - GSS Segurança</h1>
+            <p class="header-date">16 de Setembro de 2025</p>
+        </header>
+        
+        <nav class="tab-nav">
+            <button class="tab-button active" data-tab="diagnostico">Diagnóstico e Processos</button>
+            <button class="tab-button" data-tab="plano">Plano de Ação</button>
+            <button class="tab-button" data-tab="resultados">Resultados Esperados</button>
+        </nav>
+        
+        <div class="tab-content-container">
+
+            <div id="diagnostico" class="tab-content active">
+                <h2>Diagnóstico e Mapeamento de Processos</h2>
+                <p>A GSS Segurança construiu uma excelente base de candidatos na Gupy. O próximo passo é evoluir a usabilidade da plataforma e implementar automações para transformar esse grande volume de talentos em contratações mais ágéis e eficientes, tanto no R&S quanto na Admissão.</p>
+                <div class="grid-2-col">
+                    <div class="process-box">
+                        <h3>Situação Atual (AS IS)</h3>
+                        <ul>
+                            <li>Oportunidade de implementar um fluxo de aprovação com SLA definido.</li>
+                            <li>Potencial para agilizar a triagem através de automações inteligentes.</li>
+                            <li>Oportunidade de digitalizar os "mutirões" para centralizar todos os talentos.</li>
+                            <li>Ações manuais na transição entre Admissão e Folha de Pagamento.</li>
+                            <li>Coleta de documentos admissionais com potencial de otimização.</li>
+                        </ul>
+                    </div>
+                    <div class="process-box">
+                        <h3>Situação Futura (TO BE)</h3>
+                        <ul>
+                            <li>Processo de R&S e Admissão 100% digital, centralizado e rastreável.</li>
+                            <li>Uso de perguntas-chave e testes para uma triagem mais assertiva.</li>
+                            <li>Candidatos de mutirões captados e gerenciados diretamente na plataforma.</li>
+                            <li>Admissão integrada com a Folha de Pagamento (TOTVS), eliminando a digitação.</li>
+                            <li>Experiência moderna e fluida para candidatos, requisitantes e DP.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="plano" class="tab-content">
+                <h2>Plano de Ação e Cronograma</h2>
+                <button id="download-excel-btn" class="download-button">✔️ Para gerar esse plano de ação em Excel, clique aqui</button>
+                <div class="timeline">
+                    <div class="timeline-phase">
+                        <h3>Fase 1 - Curto Prazo (3 meses)</h3>
+                        <div class="action-item">
+                            <p>1. Uso da Candidatura Rápida - principalmente para os mutirões.</p>
+                            <a href="https://suporte.gupy.io/s/suporte/article/O-que-sao-vagas-de-Candidatura-Rapida" target="_blank" class="support-link">Ver Tutorial ➯</a>
+                        </div>
+                        <div class="action-item">
+                            <p>2. Uso de perguntas adicionais no cadastro - para otimizar a triagem.</p>
+                            <a href="https://suporte.gupy.io/s/suporte/article/FAQ-Clientes-Boas-Praticas-na-Etapa-de-Cadastro" target="_blank" class="support-link">Ver Tutorial de Boas Práticas ➯</a>
+                        </div>
+                        <div class="action-item">
+                            <p>3. Ajustar os templates de admissão, otimizando o uso do 'Formulário de Informações Pessoais' para evitar a solicitação duplicada de documentos.</p>
+                            <a href="https://suporte.gupy.io/s/suporte/article/Quais-documentos-sao-solicitados-a-partir-do-Formulario-de-Informacoes-Pessoais" target="_blank" class="support-link">Ver Documentação de Referência ➯</a>
+                        </div>
+                         <div class="action-item">
+                            <p>4. Integração do Gupy Admissão com a Folha de Pagamento (TOTVS).</p>
+                             <span>A integração padronizada não há custos, mas precisamos de um ponto focal da GSS para nos apoiar na construção e testes.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-phase">
+                        <h3>Fase 2 - Médio Prazo (5 meses)</h3>
+                        <div class="action-item">
+                            <p>1. Validação do uso de Fit Cultural para apoio na triagem assertiva.</p>
+                            <a href="https://suporte.gupy.io/s/suporte/article/Fit-Cultural?language=pt_BR" target="_blank" class="support-link">Ver Tutorial ➯</a>
+                        </div>
+                        <div class="action-item">
+                            <p>2. Reciclagem com time de R&S e Requisitantes.</p>
+                            <span>O treinamento será conduzido pelo time Gupy + GSS, em formato online.</span>
+                        </div>
+                         <div class="action-item">
+                            <p>3. Implementar o Módulo de Benefícios + Kit de Contratos na Admissão.</p>
+                             <ul class="support-link-list">
+                                 <li><b>Parte 1:</b> Criar as categorias de benefícios disponíveis. <a href="https://suporte.gupy.io/s/suporte/article/Configure-o-Modulo-de-Beneficios-Parte-1-Categorias-de-Beneficios-Disponiveis" target="_blank">Ver Tutorial</a></li>
+                                 <li><b>Parte 2:</b> Definir os templates de elegibilidade. <a href="https://suporte.gupy.io/s/suporte/article/Configure-o-Modulo-de-Beneficios-Parte-2-Templates-de-elegibilidade" target="_blank">Ver Tutorial</a></li>
+                                 <li><b>Parte 3:</b> Adicionar a etapa ao fluxo de admissão. <a href="https://suporte.gupy.io/s/suporte/article/Configure-o-Modulo-de-Beneficios-Parte-3-Adicionando-a-etapa-de-benef%C3%ADcios-ao-seu-fluxo-de-admissao" target="_blank">Ver Tutorial</a></li>
+                                 <li><b>Parte 4:</b> Visão da pessoa pré-colaboradora. <a href="https://suporte.gupy.io/s/suporte/article/Preenchimento-de-documentos-e-beneficios-pela-pessoa-pre-colaboradora" target="_blank">Ver Tutorial</a></li>
+                             </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-phase">
+                        <h3>Fase 3 - Longo Prazo (8 meses)</h3>
+                        <div class="action-item">
+                            <p>1. Uso do banco de talentos para atribuição de perfis.</p>
+                            <a href="https://suporte.gupy.io/s/suporte/article/Banco-de-talentos-o-que-e-e-como-utilizar?language=pt_BR" target="_blank" class="support-link">Ver Tutorial ➯</a>
+                        </div>
+                        <div class="action-item">
+                            <p>2. Aprimorar o uso da movimentação automática entre etapas.</p>
+                            <a href="https://suporte.gupy.io/s/suporte/article/Movimentacao-automatica-entre-etapas?language=pt_BR" target="_blank" class="support-link">Ver Tutorial ➯</a>
+                        </div>
+                        <div class="action-item">
+                            <p>3. Pesquisa de Satisfação do Processo Seletivo (NPS).</p>
+                            <a href="https://suporte.gupy.io/s/suporte/article/Pesquisa-de-Satisfacao-do-Processo-Seletivo?language=pt_BR" target="_blank" class="support-link">Ver Tutorial ➯</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultados" class="tab-content">
+                <h2>Resultados Esperados</h2>
+                <p>A implementação deste plano de ação resultará em ganhos mensuráveis de eficiência, qualidade e governança para a GSS Segurança.</p>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="metric">Agilidade</div>
+                        <div class="impact-number">-40%</div>
+                        <p>No tempo total do processo, da requisição da vaga à admissão finalizada.</p>
+                    </div>
+                     <div class="result-card">
+                        <div class="metric">Eficiência Operacional</div>
+                        <div class="impact-number">-95%</div>
+                        <p>Nas tarefas manuais de digitação entre Admissão e Folha de Pagamento.</p>
+                    </div>
+                    <div class="result-card">
+                        <div class="metric">Governança</div>
+                        <div class="impact-number">100%</div>
+                        <p>De visibilidade e rastreabilidade dos processos de R&S e Admissão.</p>
+                    </div>
+                    <div class="result-card">
+                        <div class="metric">Marca Empregadora</div>
+                        <div class="impact-number">⭐</div>
+                        <p>Melhora na experiência e satisfação de candidatos, gestores e DP.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Funcionalidade das Abas
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    contents.forEach(item => item.classList.remove('active'));
+                    this.classList.add('active');
+                    const targetId = this.getAttribute('data-tab');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // Funcionalidade do Botão de Download
+            const downloadBtn = document.getElementById('download-excel-btn');
+            downloadBtn.addEventListener('click', function() {
+                const csvHeader = 'Fase;Prazo;Atividade;Detalhes/Observações;Link de Apoio Principal\n';
+                const csvRows = [
+                    ['Curto Prazo', '3 meses', 'Uso da Candidatura Rápida - principalmente para os mutirões.', '', 'https://suporte.gupy.io/s/suporte/article/O-que-sao-vagas-de-Candidatura-Rapida'],
+                    ['Curto Prazo', '3 meses', 'Uso de perguntas adicionais no cadastro - para otimizar a triagem.', '', 'https://suporte.gupy.io/s/suporte/article/FAQ-Clientes-Boas-Praticas-na-Etapa-de-Cadastro'],
+                    ['Curto Prazo', '3 meses', "Ajustar os templates de admissão, otimizando o uso do 'Formulário de Informações Pessoais'.", 'Evitar a solicitação duplicada de documentos.', 'https://suporte.gupy.io/s/suporte/article/Quais-documentos-sao-solicitados-a-partir-do-Formulario-de-Informacoes-Pessoais'],
+                    ['Curto Prazo', '3 meses', 'Integração do Gupy Admissão com a Folha de Pagamento (TOTVS).', 'A integração padronizada não tem custos, mas precisamos de um ponto focal da GSS para apoiar na construção e testes.', 'N/A'],
+                    ['Médio Prazo', '5 meses', 'Validação do uso de Fit Cultural para apoio na triagem assertiva.', '', 'https://suporte.gupy.io/s/suporte/article/Fit-Cultural?language=pt_BR'],
+                    ['Médio Prazo', '5 meses', 'Reciclagem com time de R&S e Requisitantes.', 'O treinamento será conduzido pelo time Gupy + GSS, em formato online.', 'N/A'],
+                    ['Médio Prazo', '5 meses', 'Implementar o Módulo de Benefícios + Kit de Contratos na Admissão.', 'Múltiplos links. Ver todos: 1. Categorias; 2. Elegibilidade; 3. Adicionar Etapa; 4. Visão do Colaborador.', 'https://suporte.gupy.io/s/suporte/article/Configure-o-Modulo-de-Beneficios-Parte-1-Categorias-de-Beneficios-Disponiveis'],
+                    ['Longo Prazo', '8 meses', 'Uso do banco de talentos para atribuição de perfis.', 'Diminuir o tempo de atração.', 'https://suporte.gupy.io/s/suporte/article/Banco-de-talentos-o-que-e-e-como-utilizar?language=pt_BR'],
+                    ['Longo Prazo', '8 meses', 'Aprimorar o uso da movimentação automática entre etapas.', '', 'https://suporte.gupy.io/s/suporte/article/Movimentacao-automatica-entre-etapas?language=pt_BR'],
+                    ['Longo Prazo', '8 meses', 'Pesquisa de Satisfação do Processo Seletivo (NPS).', '', 'https://suporte.gupy.io/s/suporte/article/Pesquisa-de-Satisfacao-do-Processo-Seletivo?language=pt_BR']
+                ];
+
+                let csvContent = csvHeader;
+                csvRows.forEach(rowArray => {
+                    const row = rowArray.map(cell => `"${(cell || '').replace(/"/g, '""')}"`).join(';');
+                    csvContent += row + '\r\n';
+                });
+
+                const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement("a");
+                if (link.download !== undefined) {
+                    const url = URL.createObjectURL(blob);
+                    link.setAttribute("href", url);
+                    link.setAttribute("download", "Plano_de_Acao_GSS.csv");
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
